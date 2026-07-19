@@ -22,18 +22,39 @@ raw logs.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    A[Kali Linux VM<br/>hping3 SYN flood] -->|attack traffic| B[Ubuntu VM<br/>iptables LOG rule]
-    S[Suricata eve.json] -.->|suricata_adapter.py| J[alerts.log JSONL]
-    B -->|iptables_to_jsonl.py| J
-    J -->|raw events| C[Aggregate + filter<br/>soc_analyst_bot.py]
-    C -->|notable events only| D[Guardrails<br/>redact / injection scan]
-    D -->|delimited, labeled-untrusted prompt| E[Claude API<br/>forced tool-schema output]
-    E -->|validated JSON| F[Console + JSONL + HTML report]
-    F --> G[Human SOC analyst<br/>reviews + approves actions]
-    F -.->|assessments.jsonl| H[--review-mode]
-    H -.->|human_feedback.jsonl| I[Future: precision / recall evals]
-```
+graph TD
+    %% Source Environment
+    subgraph Attacks [Attack Simulation Environment]
+        A[Kali Linux VM: hping3 SYN flood] -->|attack traffic| B[Ubuntu VM: iptables LOG rule]
+    end
+
+    %% Data Extraction
+    subgraph Processing [Log Adapters & Aggregation]
+        B -->|Suricata eve.json| S[suricata_adapter.py]
+        S -->|alerts.log JSONL| J[Aggregate + filter]
+        B -->|iptables_to_jsonl.py| J
+    end
+
+    %% Core System Logic
+    subgraph Assessment [AI Analysis Engine & Guardrails]
+        J -->|raw events| C[soc_analyst_bot.py]
+        J -->|notable events only| C
+        C -->|Guardrails: redact / injection scan| D[delimited, labeled-untrusted prompt]
+        D -->|Claude API| E[forced tool-schema output]
+        E -->|validated JSON| F[Console + JSONL + HTML report]
+    end
+
+    %% Human Loop & Reporting
+    subgraph Output [Analyst Interface & Storage]
+        F -->|--review-mode| G[Human SOC analyst: reviews + approves actions]
+        G -->|assessments.jsonl| H[Future: precision / recall evals]
+        G -->|human_feedback.jsonl| H
+    end
+
+    %% Styling
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style E fill:#bbf,stroke:#333,stroke-width:2px
+    style G fill:#bfb,stroke:#333,stroke-width:2px
 
 Two real input paths now converge on the same `alerts.log` JSONL contract:
 a Kali-generated flood captured via `iptables` LOG rules on the target, or a
