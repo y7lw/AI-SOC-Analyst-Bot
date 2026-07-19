@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE-20260719T054308-19216856150-80 — CRITICAL</title>
+<style>
+:root{--paper:#FAF9F6;--ink:#1C1B18;--ink-2:#5B584F;--line:#DBD8CC;--stripe:#F1EFE7;}
+@media (prefers-color-scheme: dark){:root{--paper:#171613;--ink:#EDEBE3;--ink-2:#A9A69A;--line:#3A382F;--stripe:#1F1E1A;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+.doc{max-width:720px;margin:0 auto;padding:48px 32px 96px}
+.eyebrow{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:12px;font-weight:500;letter-spacing:.06em;padding:4px 10px;border-radius:4px;background:#B423181a;color:#B42318;border:1px solid #B4231855}
+h1{font-size:22px;font-weight:500;margin:0}
+.sub{font-size:13px;color:var(--ink-2);margin:0 0 32px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:32px}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--ink-2);width:130px}
+tr:nth-child(even){background:var(--stripe)}
+h2{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);margin:0 0 12px}
+section{margin-bottom:32px}
+p{font-size:15px;margin:0}
+ul{list-style:none;padding:0;margin:0}
+li{font-size:14px;padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
+li:before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border:1.5px solid var(--ink-2);border-radius:3px}
+.stamp{margin-top:16px;display:inline-block;border:2px solid #B42318;color:#B42318;padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.06em;transform:rotate(-3deg);border-radius:4px}
+</style></head>
+<body><div class="doc">
+<div class="eyebrow"><span class="mono">CASE-20260719T054308-19216856150-80</span><span class="mono">2026-07-19T05:43:08.178493+00:00</span></div>
+<div class="head"><span class="badge">CRITICAL</span><h1>Volumetric DoS / SYN flood (mock heuristic)</h1></div>
+<p class="sub">confidence 0.55 &middot; false-positive likelihood MEDIUM</p>
+<table>
+        <tr><td>source</td><td class="mono">192.168.56.150</td></tr>
+        <tr><td>target</td><td class="mono">192.168.56.10:80</td></tr>
+        <tr><td>volume</td><td class="mono">1200 events / 14.99s (80.05/s)</td></tr>
+        <tr><td>window</td><td class="mono">2026-07-19T05:43:35.097904Z → 2026-07-19T05:43:50.089410Z</td></tr>
+        <tr><td>mitre att&amp;ck</td><td class="mono">T1498.001</td></tr></table>
+<section><h2>Evidence summary</h2><p>[MOCK MODE] 1200 connection attempts from 192.168.56.150 to 192.168.56.10:80 over 14.99s (80.05/s). This is a rule-based placeholder, not a real model assessment -- run without --mock and set ANTHROPIC_API_KEY for real analysis.</p></section>
+<section><h2>Recommended actions</h2><ul><li>Re-run without --mock for a real LLM-based assessment.</li><li>Have a human analyst review raw packet captures if available.</li></ul></section>
+<div class="stamp mono">AI TRIAGE — REQUIRES HUMAN REVIEW</div>
+</div></body></html>
