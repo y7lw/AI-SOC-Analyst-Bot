@@ -55,7 +55,7 @@ graph TD
     style A fill:#f9f,stroke:#333,stroke-width:2px
     style E fill:#bbf,stroke:#333,stroke-width:2px
     style G fill:#bfb,stroke:#333,stroke-width:2px
-
+```
 Two real input paths now converge on the same `alerts.log` JSONL contract:
 a Kali-generated flood captured via `iptables` LOG rules on the target, or a
 live Suricata `eve.json` feed via `suricata_adapter.py`. Below that, nothing
